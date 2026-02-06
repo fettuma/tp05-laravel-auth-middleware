@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>@yield('title', 'TP Auth')</title>
+</head>
+<body style="font-family: Arial; margin:40px">
+
+<nav>
+    <a href="{{ route('home') }}">Home</a> |
+
+    @auth
+        <a href="{{ route('dashboard') }}">Dashboard</a> |
+        <a href="{{ route('admin') }}">Admin</a> |
+
+        <form method="POST" action="{{ route('logout') }}" style="display:inline">
+            @csrf
+            <button type="submit">Logout</button>
+        </form>
+    @else
+        <a href="{{ route('login.form') }}">Login</a>
+    @endauth
+</nav>
+
+<hr>
+
+@yield('content')
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+*.sqlite*
+/node_modules
+/vendor
+.env
+.env.*
+.phpunit.result.cache
+/storage/*.key
